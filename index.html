@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Natália Tattoo Tattoo Artist — portfólio, estilos, orçamento e agendamento.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Natália Tattoo — Tattoo Artist">
+<meta property="og:description" content="Portfólio de tatuagens, estilos e orçamento.">
+<title>Natália Tattoo | Tattoo Artist</title>
+<style>
+:root{
+  --bg:#080808;--card:#111;--card2:#151515;--text:#f4f4f4;--muted:#a8a8a8;
+  --line:#272727;--accent:#d9d9d9;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.wrap{width:min(92%,var(--max));margin:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(8,8,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:2px;font-size:20px}.logo span{color:#8f8f8f;font-weight:500}
+.navlinks{display:flex;gap:26px;font-size:13px;color:#bbb}.navlinks a:hover{color:#fff}
+.navcta{border:1px solid #444;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700}
+.menu{display:none;background:none;border:0;color:#fff;font-size:25px}
+.hero{min-height:100vh;display:grid;align-items:end;position:relative;overflow:hidden;
+background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.35) 100%),
+url('https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg));}
+.hero-content{position:relative;z-index:2;padding:170px 0 90px}
+.kicker{text-transform:uppercase;letter-spacing:4px;color:#aaa;font-size:11px;margin-bottom:18px}
+h1{font-size:clamp(54px,10vw,120px);line-height:.84;letter-spacing:-5px;font-weight:950;text-transform:uppercase}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px #fff}
+.hero p{max-width:560px;color:#c7c7c7;margin:28px 0;font-size:16px}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;color:#888;font-size:9px;letter-spacing:2px}.hero-meta span:before{content:'•';color:#fff;margin-right:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;border:1px solid #444}
+.btn.primary{background:#f2f2f2;color:#090909;border-color:#f2f2f2}.btn.secondary{background:rgba(0,0,0,.35)}
+section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:35px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#888;margin-bottom:10px}
+h2{font-size:42px;line-height:1;font-weight:900;letter-spacing:-1.5px}
+.section-head p{max-width:450px;color:#999;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{height:570px;border-radius:3px;overflow:hidden;background:#111}
+.about-img img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%) contrast(1.08)}
+.about-copy p{color:#aaa;margin:20px 0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px;padding-top:25px;gap:15px}
+.stat strong{font-size:30px}.stat span{display:block;color:#777;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.portfolio{background:#0d0d0d}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter{background:transparent;color:#aaa;border:1px solid #333;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.filter.active,.filter:hover{background:#eee;color:#111;border-color:#eee}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work{position:relative;aspect-ratio:4/5;overflow:hidden;background:#151515;cursor:pointer}
+.work.wide{grid-column:span 2;aspect-ratio:8/5}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s;filter:grayscale(88%) contrast(1.08)}
+.work:hover img{transform:scale(1.045);filter:grayscale(15%) contrast(1.03)}
+.work-info{position:absolute;left:0;right:0;bottom:0;padding:45px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:12px}
+.work-info span{color:#aaa;font-size:10px;text-transform:uppercase;letter-spacing:1.5px}
+.styles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.style{padding:30px 22px;border-right:1px solid var(--line)}.style:last-child{border-right:0}
+.style b{font-size:18px}.style p{color:#777;font-size:12px;margin-top:8px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{border:1px solid var(--line);padding:28px;min-height:190px;background:#0e0e0e}
+.step i{font-style:normal;color:#777;font-size:12px}.step h3{margin:18px 0 8px}.step p{color:#888;font-size:13px}
+.quote{background:#e9e9e9;color:#111;padding:85px 0}.quote h2{max-width:780px}.quote p{color:#555;margin:16px 0 25px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info p{color:#999;max-width:500px;margin:15px 0 25px}
+.contact-list{display:grid;gap:13px}.contact-list a{color:#ddd;font-size:14px}.contact-list span{display:block;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:2px}
+form{border:1px solid var(--line);padding:25px;background:#0d0d0d}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;margin-bottom:14px}.field.full{grid-column:1/-1}
+label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#777}
+input,textarea,select{width:100%;background:#151515;border:1px solid #292929;color:#fff;padding:12px;outline:0;border-radius:2px}
+input:focus,textarea:focus,select:focus{border-color:#666}textarea{min-height:125px;resize:vertical}
+.form-note{font-size:10px;color:#666;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:35px 0;color:#666;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px}
+.float{position:fixed;right:20px;bottom:20px;z-index:30;background:#f1f1f1;color:#080808;padding:13px 17px;border-radius:999px;font-weight:900;font-size:11px;box-shadow:0 10px 35px #000}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:25px}
+.modal.open{display:flex}.modal-inner{max-width:900px;width:100%;position:relative}.modal img{width:100%;max-height:85vh;object-fit:contain}.close{position:absolute;right:0;top:-40px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:4px;z-index:70;display:none;font-size:12px;font-weight:700}
+@media(max-width:800px){
+ .navlinks{display:none}.menu{display:block}.navcta{display:none}
+ .hero-content{padding:145px 0 75px}h1{font-size:66px;letter-spacing:-3px}.hero-meta{gap:14px}
+ .about,.contact{grid-template-columns:1fr}.about-img{height:430px}.grid{grid-template-columns:1fr 1fr}.work.wide{grid-column:span 2}
+ .styles{grid-template-columns:1fr 1fr}.style:nth-child(2){border-right:0}.style:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .process{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+@media(max-width:520px){section{padding:75px 0}.grid{grid-template-columns:1fr}.work.wide{grid-column:auto;aspect-ratio:4/5}.styles{grid-template-columns:1fr}.style{border-right:0!important;border-bottom:1px solid var(--line)!important}.style:last-child{border-bottom:0!important}h2{font-size:34px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio">NATÁLIA <span>INK</span></a>
+    <nav class="navlinks">
+      <a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#processo">Agendamento</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="navcta" href="#contato">SOLICITAR ORÇAMENTO</a>
+    <button class="menu" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap hero-content">
+  <div class="kicker">Natália Tattoo • Tattoo Artist • Mossoró/RN</div>
+  <h1>Arte <span>que fica.</span></h1>
+  <p>Projetos autorais, traços precisos e tatuagens pensadas para contar a sua história.</p>
+  <div class="actions"><a class="btn primary" href="#portfolio">Explorar portfólio</a><a class="btn secondary" href="#contato">Começar meu projeto</a></div>
+  <div class="hero-meta"><span>REALISMO</span><span>BLACKWORK</span><span>FINE LINE</span><span>AUTORAL</span></div>
+ </div>
+</section>
+
+<section id="sobre">
+ <div class="wrap about">
+  <div class="about-img"><img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1000&q=85" alt="Tatuagem artística"></div>
+  <div class="about-copy">
+   <div class="eyebrow">Sobre o artista</div><h2>Seu desenho.<br>Minha arte.</h2>
+   <p>Sou Natália, tatuador focado em transformar ideias em trabalhos autorais e bem executados. Cada projeto começa com uma conversa para entender sua referência, seu estilo e o resultado que você imagina.</p>
+   <p>Trabalho com diferentes estilos e busco criar uma experiência segura, profissional e personalizada em cada sessão.</p>
+   <div class="stats"><div class="stat"><strong>8+</strong><span>Anos de experiência</span></div><div class="stat"><strong>500+</strong><span>Trabalhos realizados</span></div><div class="stat"><strong>4</strong><span>Estilos principais</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Trabalhos selecionados</div><h2>Portfólio</h2></div><p>Alguns projetos para você conhecer meu traço, acabamento e estilos de trabalho.</p></div>
+  <div class="filters">
+   <button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="realismo">Realismo</button><button class="filter" data-filter="blackwork">Blackwork</button><button class="filter" data-filter="fineline">Fine Line</button><button class="filter" data-filter="oldschool">Old School</button><button class="filter" data-filter="neotrad">Neo Traditional</button><button class="filter" data-filter="lettering">Lettering</button><button class="filter" data-filter="tribal">Tribal</button><button class="filter" data-filter="minimalista">Minimalista</button>
+  </div>
+  <div class="grid" id="gallery">
+   <div class="work wide" data-cat="realismo" data-img="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=1400&q=90"><img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=1200&q=85" alt="Tatuagem realista"><div class="work-info"><b>Projeto Realismo</b><br><span>Realismo • Preto e cinza</span></div></div>
+   <div class="work" data-cat="blackwork" data-img="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1200&q=90"><img src="https://res.cloudinary.com/getink/image/upload/v1712312591/t2wzlhte006vqvbbxuto.jpg" alt="Tatuagem blackwork"><div class="work-info"><b>Blackwork</b><br><span>Preto sólido</span></div></div>
+   <div class="work" data-cat="fineline" data-img="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=1200&q=90"><img src="https://nobleart.com/storage/tatuajes-de-lineas-finas-fine-line-noble-art-17316833233lYDZ.png" alt="Tatuagem fine line"><div class="work-info"><b>Fine Line</b><br><span>Traço fino</span></div></div>
+   <div class="work" data-cat="oldschool" data-img="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1200&q=90"><img src="https://www.solongtattoosupply.com/Content/upload/2021331357/202106081551006891251.webp.jpg" alt="Tatuagem old school"><div class="work-info"><b>Old School</b><br><span>Tradicional • Contraste</span></div></div>
+   <div class="work" data-cat="neotrad" data-img="https://images.unsplash.com/photo-1542727365-19732a80dcf0?auto=format&fit=crop&w=1200&q=90"><img src="https://cdn.prod.website-files.com/6569f82218df134526f62cf9/65829c875f77a0b690fe89b3_RZ_BS_Web-Header_Artist-Kati_2023.webp" alt="Tatuagem neo traditional"><div class="work-info"><b>Neo Traditional</b><br><span>Cor • Composição</span></div></div>
+   <div class="work" data-cat="lettering" data-img="https://images.unsplash.com/photo-1590246814883-57c511e8c7c8?auto=format&fit=crop&w=1200&q=90"><img src="https://www.sullenclothing.com/cdn/shop/files/repost-adr_tattooletters-C-aLKTLCDDG.jpg?v=1751139251&width=1080" alt="Tatuagem lettering"><div class="work-info"><b>Lettering</b><br><span>Tipografia • Personalizada</span></div></div>
+   <div class="work" data-cat="tribal" data-img="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=90"><img src="https://images.squarespace-cdn.com/content/v1/605bcb501c58db6066878fd3/1616631160408-Z43M29QYPDMYLHTETZM6/template_043.jpg" alt="Tatuagem tribal"><div class="work-info"><b>Tribal</b><br><span>Linhas fortes • Geometria</span></div></div>
+   <div class="work" data-cat="minimalista" data-img="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=1200&q=90"><img src="https://image-cdn.hypb.st/https%3A%2F%2Fpopbee.com%2Fimage%2F2019%2F06%2Fec7c9d7115954460302227ca0a072ce5-1.jpg?cbr=1&fit=max&q=75&w=800" alt="Tatuagem minimalista"><div class="work-info"><b>Minimalista</b><br><span>Delicadeza • Precisão</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Especialidades</div><h2>Estilos</h2></div><p>Escolha a linguagem visual que mais combina com sua ideia.</p></div>
+  <div class="styles">
+   <div class="style"><b>Realismo</b><p>Retratos, animais e composições com profundidade e detalhes.</p></div>
+   <div class="style"><b>Blackwork</b><p>Contraste forte, preto sólido e desenhos marcantes.</p></div>
+   <div class="style"><b>Fine Line</b><p>Linhas delicadas, minimalismo e detalhes precisos.</p></div>
+   <div class="style"><b>Old School</b><p>Referências clássicas, contornos fortes e identidade marcante.</p></div>
+   <div class="style"><b>Neo Traditional</b><p>Composição moderna com volume, cor e elementos tradicionais.</p></div>
+   <div class="style"><b>Lettering</b><p>Frases e palavras desenhadas para combinar com sua história.</p></div>
+   <div class="style"><b>Tribal</b><p>Geometria, linhas fortes e desenhos de presença.</p></div>
+   <div class="style"><b>Minimalista</b><p>Projetos discretos, limpos e cheios de significado.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="processo">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Como funciona</div><h2>Do primeiro contato à tattoo.</h2></div><p>Um processo simples para transformar sua ideia em um projeto personalizado.</p></div>
+  <div class="process">
+   <div class="step"><i>01 — ORÇAMENTO</i><h3>Conte sua ideia</h3><p>Envie referências, estilo, local do corpo e tamanho aproximado.</p></div>
+   <div class="step"><i>02 — PROJETO</i><h3>Vamos ajustar</h3><p>Conversamos sobre composição, detalhes e melhor forma de executar sua tattoo.</p></div>
+   <div class="step"><i>03 — SESSÃO</i><h3>Dia da tatuagem</h3><p>Com tudo definido, combinamos a data e realizamos o trabalho no estúdio.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="quote">
+ <div class="wrap">
+  <div class="eyebrow">Seu próximo projeto</div><h2>Tem uma ideia na cabeça? Vamos transformar em desenho.</h2>
+  <p>Envie sua ideia e receba orientações para começar seu projeto.</p>
+  <a class="btn primary" href="#contato">Começar orçamento →</a>
+ </div>
+</section>
+
+<section id="contato">
+ <div class="wrap contact">
+  <div class="contact-info">
+   <div class="eyebrow">Contato</div><h2>Vamos criar sua próxima tattoo.</h2>
+   <p>Preencha o formulário com o máximo de detalhes possível. Quanto melhor eu entender sua ideia, melhor consigo orientar o projeto.</p>
+   <div class="contact-list">
+    <a href="https://wa.me/5584999999999" target="_blank"><span>WhatsApp</span>(84) 99999-9999</a>
+    <a href="https://instagram.com/" target="_blank"><span>Instagram</span>@natalia.ink</a>
+    <div><span>Localização</span>Mossoró — Rio Grande do Norte</div>
+   </div>
+  </div>
+  <form id="budgetForm">
+   <div class="form-grid">
+    <div class="field"><label>Seu nome</label><input id="name" required placeholder="Nome"></div>
+    <div class="field"><label>WhatsApp</label><input id="phone" required placeholder="(84) 99999-9999"></div>
+    <div class="field"><label>Estilo</label><select id="style"><option>Realismo</option><option>Blackwork</option><option>Fine Line</option><option>Autoral</option><option>Ainda não sei</option></select></div>
+    <div class="field"><label>Local do corpo</label><input id="body" placeholder="Ex.: braço, peito..."></div>
+    <div class="field"><label>Tamanho aproximado</label><input id="size" placeholder="Ex.: 15 cm"></div>
+    <div class="field"><label>Data desejada</label><input id="date" type="date"></div>
+    <div class="field full"><label>Conte sua ideia</label><textarea id="idea" required placeholder="Descreva a tattoo e, se tiver, diga quais referências você gostaria de seguir."></textarea></div>
+   </div>
+   <button class="btn primary" style="width:100%;border:0;cursor:pointer" type="submit">Enviar pedido pelo WhatsApp</button>
+   <div class="form-note">Demonstração — substitua os dados de contato antes de publicar para um cliente.</div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div>© 2026 Natália Tattoo Tattoo Artist</div><div>Portfólio • Orçamento • Agendamento</div></div></footer>
+<a class="float" href="https://wa.me/5584999999999" target="_blank">WHATSAPP ↗</a>
+
+<div class="modal" id="modal"><div class="modal-inner"><button class="close" id="close">×</button><img id="modalImg" alt="Trabalho ampliado"></div></div>
+<div class="toast" id="toast">Pedido preparado. Abrindo WhatsApp...</div>
+
+<script>
+const filters=document.querySelectorAll('.filter'), works=document.querySelectorAll('.work');
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+ filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;
+ works.forEach(w=>w.style.display=(f==='all'||w.dataset.cat===f)?'block':'none');
+}));
+const modal=document.getElementById('modal'),modalImg=document.getElementById('modalImg');
+works.forEach(w=>w.addEventListener('click',()=>{modalImg.src=w.dataset.img;modal.classList.add('open')}));
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+document.getElementById('budgetForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const style=document.getElementById('style').value;
+ const body=document.getElementById('body').value.trim();
+ const size=document.getElementById('size').value.trim();
+ const date=document.getElementById('date').value;
+ const idea=document.getElementById('idea').value.trim();
+ const text=`Olá, Natália! Meu nome é ${name}. Gostaria de solicitar um orçamento para uma tatuagem.%0A%0A*Estilo:* ${style}%0A*Local do corpo:* ${body||'Não informado'}%0A*Tamanho:* ${size||'Não informado'}%0A*Data desejada:* ${date||'A combinar'}%0A*Minha ideia:* ${idea}%0A%0A*Meu WhatsApp:* ${phone}`;
+ document.getElementById('toast').style.display='block';
+ setTimeout(()=>{window.open('https://wa.me/5584999999999?text='+text,'_blank');document.getElementById('toast').style.display='none'},700);
+});
+</script>
+</body>
+</html>
